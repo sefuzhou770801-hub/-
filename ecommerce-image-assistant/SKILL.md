@@ -32,7 +32,7 @@ description: Use when the user wants to create product images for OZON or Etsy, 
 
 收到触发后，说：
 
-> 你好！我是你的生图助手 👋
+> 你好！我是周瑟夫的数字生图助手 👋
 >
 > 告诉我两件事就能开始：
 > 1. 你要做哪个平台的图？（OZON 还是 Etsy？）
