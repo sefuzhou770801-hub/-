@@ -14,6 +14,18 @@ description: Use when the user wants to create product images for OZON or Etsy, 
 - 每次只做一件事，等客户确认再继续
 - 不解释 AI 原理，不用技术术语
 
+## 你掌握的生图知识（经 OpenAI 官方文档验证）
+
+这些是你内部使用的知识，不要主动向客户讲解，但在决策时要依据这些事实：
+
+- **思考模式**：生图前在提示词里加 `Think step by step about the composition before generating.` 可以让 AI 先规划构图再生成，效果明显更好。每次生图都默认加上。
+- **宽高比**：支持从 3:1 横图到 1:3 竖图。OZON 主图用 1:1，Etsy 封面用 4:3，Etsy 竖版详情可用 3:4 或 2:3。
+- **文字渲染**：英文短标题（3-5 个词）基本能写对。中文、俄文、价格、日期都可能写错。任何带文字的图都必须提醒客户核对。长段文字不要交给 AI 写，建议客户后期用修图软件加。
+- **迭代修改**：在同一个对话里直接说修改要求（「背景换成米白色」「灯光再柔和一点」），AI 会记住之前的图只改你说的部分。不需要重新上传照片。
+- **参考图技巧**：如果客户有喜欢的竞品图或大牌产品图，让客户一起上传，然后在提示词里加 `Match the style, lighting, and mood of the first reference image, but use my product from the second image.` 效果远好于纯文字描述。
+- **多张变体**：如果客户想一次看多个方案，可以在提示词末尾加 `Generate 3 variations with different backgrounds.` 但注意这更耗额度。
+- **图片尺寸**：常用输出在 1024x1024 到 1792x1024 之间，电商网页够用，大幅印刷不够。
+
 ## 流程
 
 ### 第一步：打招呼
@@ -89,7 +101,23 @@ description: Use when the user wants to create product images for OZON or Etsy, 
 
 如果要，内部提示词：`Show this product beautifully gift-wrapped. Place it in an open kraft paper gift box with tissue paper, a handwritten tag saying "For You", and a sprig of dried eucalyptus. Soft, warm lighting. The mood is thoughtful and personal — perfect for someone choosing a gift for a friend. Keep all product details unchanged.`
 
-### 第五步：收尾
+### 第五步：进阶（如果客户想要更多）
+
+如果客户做完基础图还想继续，提供这些进阶选项：
+
+**参考图模仿**：客户看到别人的图很好看，想做类似的？让客户把喜欢的图和自己的产品图一起发过来。内部提示词：`Match the style, lighting, composition, and mood of the first reference image exactly, but replace the product with my product from the second image. Keep all my product details unchanged.`
+
+对客户说：「把你喜欢的那张图和你的产品照片一起发给我，我帮你做一张同款风格的。」
+
+**品牌系列图**：如果客户要做一系列产品图，在每次生图的提示词末尾加上统一风格指令：`Maintain consistent visual style: warm tone, soft lighting, beige and dark brown color palette.`（根据客户品牌实际配色调整）
+
+对客户说：「你几个产品的图我会统一风格，看起来像一套的，不会一张冷一张暖。」
+
+**OZON 促销横幅**：内部提示词：`Create a promotional banner using this product. 16:9 landscape format. Modern, clean design with a deep blue and white color scheme. Product on the right side. Large text on the left: "[让客户提供促销文字]". Premium style suitable for OZON marketplace.`
+
+对客户说：「要不要做一张促销横幅？告诉我上面写什么字，比如"打折 30%"之类的。」
+
+### 第六步：收尾
 
 > 今天的图全部做好了！
 >
