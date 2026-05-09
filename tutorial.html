@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 生图教程 — OZON & Etsy 专用</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --border: #E8E6E1;
+  --border-hover: #D0CEC8;
+  --text-primary: #1A1A18;
+  --text-secondary: #6B6B66;
+  --text-tertiary: #9C9C96;
+  --accent-ozon: #005BFF;
+  --accent-ozon-soft: #E8F0FF;
+  --accent-ozon-border: #B8D4FF;
+  --accent-etsy: #F1641E;
+  --accent-etsy-soft: #FFF0E8;
+  --accent-etsy-border: #FFD0B8;
+  --accent-green: #16A34A;
+  --accent-green-soft: #DCFCE7;
+  --prompt-bg: #F5F4F0;
+  --prompt-border: #E0DED8;
+  --copy-success: #16A34A;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font: 'Noto Sans SC', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── Hero ── */
+.hero {
+  padding: 60px 0 48px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: var(--text-primary);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── Platform Tabs ── */
+.platform-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.platform-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.platform-tab {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.platform-tab:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.platform-tab.active[data-platform="ozon"] {
+  border-color: var(--accent-ozon);
+  background: var(--accent-ozon-soft);
+  color: var(--accent-ozon);
+}
+
+.platform-tab.active[data-platform="etsy"] {
+  border-color: var(--accent-etsy);
+  background: var(--accent-etsy-soft);
+  color: var(--accent-etsy);
+}
+
+/* ── Sections ── */
+.platform-content { display: none; }
+.platform-content.active { display: block; }
+
+.section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-child { border-bottom: none; }
+
+.section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ozon-section .section-number {
+  background: var(--accent-ozon);
+  color: white;
+}
+
+.etsy-section .section-number {
+  background: var(--accent-etsy);
+  color: white;
+}
+
+.section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* ── Steps ── */
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.step-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  background: var(--prompt-bg);
+}
+
+.step-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.step-body {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.step-body p + p { margin-top: 8px; }
+
+/* ── Product Selector ── */
+.product-selector {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.product-btn {
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  background: var(--surface);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.product-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.product-btn.active {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: white;
+}
+
+/* ── Prompt Cards ── */
+.prompt-card {
+  background: var(--prompt-bg);
+  border: 1px solid var(--prompt-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.prompt-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--prompt-border);
+}
+
+.prompt-lang {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--surface);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.copy-btn.copied {
+  border-color: var(--copy-success);
+  background: var(--accent-green-soft);
+  color: var(--copy-success);
+}
+
+.copy-btn svg { width: 14px; height: 14px; }
+
+.prompt-text {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Tips ── */
+.tip {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--accent-green-soft);
+  border-radius: var(--radius-sm);
+  margin-top: 16px;
+  font-size: 13px;
+  color: #15803D;
+  line-height: 1.6;
+}
+
+.tip-icon { flex-shrink: 0; font-size: 16px; }
+
+/* ── Prep Section ── */
+.prep-section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.prep-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.prep-section .section-desc {
+  margin-bottom: 24px;
+}
+
+.prep-section .section-number {
+  background: var(--text-primary);
+  color: white;
+}
+
+/* ── Troubleshoot ── */
+.troubleshoot {
+  padding: 40px 0;
+}
+
+.troubleshoot h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.faq-q {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  transition: background 0.15s;
+}
+
+.faq-q:hover { background: var(--prompt-bg); }
+
+.faq-q::after {
+  content: '+';
+  font-size: 18px;
+  color: var(--text-tertiary);
+  transition: transform 0.2s;
+}
+
+.faq-item.open .faq-q::after {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-a-inner {
+  padding: 0 16px 14px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── Footer ── */
+.footer {
+  padding: 32px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 24px; }
+  .section h2 { font-size: 19px; }
+  .container { padding: 0 16px; }
+  .prompt-text { font-size: 13px; }
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section, .prep-section, .troubleshoot {
+  animation: fadeUp 0.4s ease both;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ Hero ═══ -->
+<div class="container">
+  <div class="hero">
+    <div class="hero-badge">专属定制</div>
+    <h1>用 ChatGPT 给你的商品拍「大片」</h1>
+    <p>眼镜盒 · 发夹 · 冰箱贴 — 从零开始，直接复制提示词，生成能上架的产品图</p>
+  </div>
+
+  <!-- ═══ Prep ═══ -->
+  <div class="prep-section">
+    <div class="section-number">0</div>
+    <h2>准备工作</h2>
+    <p class="section-desc">开始之前，先把工具准备好</p>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-icon">📱</div>
+        <div class="step-title">第一步：能上网</div>
+      </div>
+      <div class="step-body">
+        <p>打开手机或电脑的浏览器，访问 <strong>google.com</strong>。如果能打开，说明网络没问题。</p>
+        <p>如果打不开，先联系我配置网络。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-icon">💬</div>
+        <div class="step-title">第二步：打开 ChatGPT</div>
+      </div>
+      <div class="step-body">
+        <p>在浏览器里打开 <strong>chatgpt.com</strong>，用我给你的账号登录。</p>
+        <p>登录后，左下角应该显示 <strong>Plus</strong> 标识。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-icon">✅</div>
+        <div class="step-title">第三步：测试一下</div>
+      </div>
+      <div class="step-body">
+        <p>在对话框里输入「画一个苹果」，点发送。</p>
+        <p>如果 ChatGPT 生成了一张苹果的图片，说明一切正常，可以开始了。</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-header">
+        <div class="step-icon">📸</div>
+        <div class="step-title">第四步：准备产品照片</div>
+      </div>
+      <div class="step-body">
+        <p>用手机随便拍几张你的产品，光线亮一点就行，不需要专业。</p>
+        <p>ChatGPT 会根据你的照片来生成专业图片，<strong>所以拍的越清楚，出来的效果越好。</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Platform Tabs ═══ -->
+  <nav class="platform-nav">
+    <div class="platform-tabs">
+      <button class="platform-tab active" data-platform="ozon" onclick="switchPlatform('ozon')">
+        🇷🇺 OZON 上架
+      </button>
+      <button class="platform-tab" data-platform="etsy" onclick="switchPlatform('etsy')">
+        🇺🇸 Etsy 上架
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ OZON ═══════════════════ -->
+  <div class="platform-content active" id="ozon-content">
+
+    <!-- OZON Step 1: Main Image -->
+    <div class="section ozon-section">
+      <div class="section-number">1</div>
+      <h2>主图 — 白底产品图</h2>
+      <p class="section-desc">OZON 要求主图是白底，产品清晰、居中。这是买家第一眼看到的。</p>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-icon">📎</div>
+          <div class="step-title">上传你的产品照片，然后复制下面的提示词发送</div>
+        </div>
+        <div class="step-body">
+          <p>点击对话框左边的「回形针」图标，选一张你拍的产品照片上传。然后选你的产品类型，复制对应的提示词：</p>
+        </div>
+      </div>
+
+      <div class="product-selector" data-group="ozon-main">
+        <button class="product-btn active" onclick="switchProduct(this, 'ozon-main', 'glasses-case')">眼镜盒</button>
+        <button class="product-btn" onclick="switchProduct(this, 'ozon-main', 'hair-clip')">发夹</button>
+        <button class="product-btn" onclick="switchProduct(this, 'ozon-main', 'fridge-magnet')">冰箱贴</button>
+      </div>
+
+      <!-- Glasses Case - Main -->
+      <div class="product-prompts" data-group="ozon-main" data-product="glasses-case">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · 推荐</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Transform this glasses case photo into a professional e-commerce product image. Pure white background. Soft studio lighting from the upper left. Show the case at a slight 30-degree angle to reveal thickness and shape. Keep the exact color, texture, stitching, and logo unchanged. The case should fill about 80% of the frame. Output at 1:1 square ratio.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">俄文 · OZON 优化</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Преобразуйте это фото футляра для очков в профессиональное изображение для интернет-магазина. Чисто белый фон. Мягкое студийное освещение сверху слева. Покажите футляр под углом 30 градусов, чтобы была видна толщина и форма. Сохраните точный цвет, текстуру, строчку и логотип. Футляр занимает 80% кадра. Формат 1:1.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">中文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">把这张眼镜盒的照片做成专业的电商主图。纯白背景，左上方柔光灯打光，眼镜盒呈30度侧角展示厚度和外形。保持原有的颜色、材质纹理、缝线和商标不变。眼镜盒占画面80%。输出正方形 1:1 比例。</div>
+        </div>
+      </div>
+
+      <!-- Hair Clip - Main -->
+      <div class="product-prompts" data-group="ozon-main" data-product="hair-clip" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · 推荐</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Transform this hair clip photo into a professional e-commerce product image. Pure white background. Soft even lighting to highlight the metallic shine and details. Show the clip flat, slightly angled to reveal its 3D shape and clasp mechanism. Preserve exact colors, patterns, and surface finish. The clip should fill about 70% of the frame. Output at 1:1 square ratio.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">俄文 · OZON 优化</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Преобразуйте это фото заколки для волос в профессиональное изображение для интернет-магазина. Чисто белый фон. Мягкое равномерное освещение, подчёркивающее металлический блеск и детали. Покажите заколку плоско, слегка под углом, чтобы была видна форма и механизм. Сохраните точные цвета, узоры и покрытие. Заколка занимает 70% кадра. Формат 1:1.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">中文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">把这张发夹照片做成专业电商主图。纯白背景，柔和均匀打光，突出金属光泽和细节。发夹平放，微微倾斜展示立体感和夹持结构。保持颜色、花纹和表面质感不变。发夹占画面70%。输出正方形 1:1 比例。</div>
+        </div>
+      </div>
+
+      <!-- Fridge Magnet - Main -->
+      <div class="product-prompts" data-group="ozon-main" data-product="fridge-magnet" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · 推荐</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Transform this fridge magnet photo into a professional e-commerce product image. Pure white background. Soft studio lighting with a slight shadow underneath to show depth. Show the magnet face-on with a very slight tilt. Preserve all colors, printed design, and surface texture exactly. The magnet should fill about 65% of the frame. Output at 1:1 square ratio.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">俄文 · OZON 优化</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Преобразуйте это фото магнита на холодильник в профессиональное изображение для интернет-магазина. Чисто белый фон. Мягкое студийное освещение с лёгкой тенью снизу для объёма. Покажите магнит фронтально с лёгким наклоном. Сохраните все цвета, рисунок и текстуру поверхности. Магнит занимает 65% кадра. Формат 1:1.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">中文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">把这张冰箱贴照片做成专业电商主图。纯白背景，柔和灯光，底部带轻微阴影增加立体感。冰箱贴正面展示，微微倾斜。保持所有颜色、图案和表面质感不变。冰箱贴占画面65%。输出正方形 1:1 比例。</div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>生成后如果颜色不对，直接在对话里说「颜色要跟原图完全一样」，不需要重新上传照片。</span>
+      </div>
+    </div>
+
+    <!-- OZON Step 2: Scene Image -->
+    <div class="section ozon-section">
+      <div class="section-number">2</div>
+      <h2>场景图 — 让买家想象使用场景</h2>
+      <p class="section-desc">把产品放进真实场景，让买家觉得「这个东西在我生活里是这样的」。</p>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-icon">🖼️</div>
+          <div class="step-title">上传产品照片（建议用刚才生成的白底图），复制提示词发送</div>
+        </div>
+      </div>
+
+      <div class="product-selector" data-group="ozon-scene">
+        <button class="product-btn active" onclick="switchProduct(this, 'ozon-scene', 'glasses-case')">眼镜盒</button>
+        <button class="product-btn" onclick="switchProduct(this, 'ozon-scene', 'hair-clip')">发夹</button>
+        <button class="product-btn" onclick="switchProduct(this, 'ozon-scene', 'fridge-magnet')">冰箱贴</button>
+      </div>
+
+      <div class="product-prompts" data-group="ozon-scene" data-product="glasses-case">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · 推荐</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Place this glasses case on a clean wooden desk next to a pair of reading glasses, a coffee cup, and an open book. Warm natural light from a window on the left. The mood is calm and sophisticated. The case is the main focus. Keep all product details exactly as they are.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">俄文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Поместите этот футляр для очков на чистый деревянный стол рядом с очками для чтения, чашкой кофе и открытой книгой. Тёплый естественный свет из окна слева. Атмосфера спокойная и утончённая. Футляр — главный объект. Сохраните все детали продукта.</div>
+        </div>
+      </div>
+
+      <div class="product-prompts" data-group="ozon-scene" data-product="hair-clip" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · 推荐</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Place this hair clip on an elegant vanity table with a small mirror, a bottle of perfume, and dried flowers nearby. Soft warm light from the right side. The mood is feminine and refined. The hair clip is the focal point. Keep all product details exactly as they are.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">俄文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Поместите эту заколку на элегантный туалетный столик с маленьким зеркалом, флаконом духов и сухими цветами рядом. Мягкий тёплый свет справа. Атмосфера женственная и утончённая. Заколка — главный объект. Сохраните все детали продукта.</div>
+        </div>
+      </div>
+
+      <div class="product-prompts" data-group="ozon-scene" data-product="fridge-magnet" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · 推荐</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Show this fridge magnet attached to a modern stainless steel refrigerator door in a bright, clean kitchen. There is a handwritten note held by the magnet. Natural daylight fills the kitchen. The magnet is the hero of the shot. Keep all product details exactly as they are.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">俄文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012-2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Покажите этот магнит на дверце современного холодильника из нержавеющей стали в светлой чистой кухне. Магнит держит рукописную записку. Кухня залита естественным дневным светом. Магнит — главный объект. Сохраните все детали продукта.</div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>不满意场景？直接说「把背景换成大理石台面」或「灯光再暖一点」，不需要重新上传照片。</span>
+      </div>
+    </div>
+
+    <!-- OZON Step 3: Marketing Image -->
+    <div class="section ozon-section">
+      <div class="section-number">3</div>
+      <h2>营销图 — 促销和社交媒体</h2>
+      <p class="section-desc">节日促销、打折活动时用的图。文字用俄语效果更好。</p>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-icon">🎨</div>
+          <div class="step-title">上传产品照片，告诉 ChatGPT 你要什么样的营销图</div>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-card-header">
+          <span class="prompt-lang">促销横幅 · 英文</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            复制
+          </button>
+        </div>
+        <div class="prompt-text">Create a promotional banner using this product. 16:9 landscape format. Modern, clean design with a deep blue and white color scheme. Product on the right side. Large text on the left: "SALE -30%". Smaller text below: "Limited Time Offer". Premium, trustworthy style suitable for OZON marketplace.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-card-header">
+          <span class="prompt-lang">促销横幅 · 俄文</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            复制
+          </button>
+        </div>
+        <div class="prompt-text">Создайте рекламный баннер с этим товаром. Формат 16:9 горизонтальный. Современный чистый дизайн в глубоком синем и белом цветах. Товар справа. Крупный текст слева: «СКИДКА -30%». Мелкий текст ниже: «Ограниченное предложение». Премиальный стиль для маркетплейса OZON.</div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>生成后检查所有文字！ChatGPT 有时候会把字写错，特别是俄文。错了就告诉它「文字写错了，正确的是 XXX」。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ ETSY ═══════════════════ -->
+  <div class="platform-content" id="etsy-content">
+
+    <!-- Etsy Step 1: Main Image -->
+    <div class="section etsy-section">
+      <div class="section-number">1</div>
+      <h2>封面图 — 吸引买家点进来</h2>
+      <p class="section-desc">Etsy 的买家喜欢有生活感的图，不一定要纯白底。温暖、有质感的风格更受欢迎。</p>
+
+      <div class="step">
+        <div class="step-header">
+          <div class="step-icon">📎</div>
+          <div class="step-title">上传产品照片，复制提示词发送</div>
+        </div>
+      </div>
+
+      <div class="product-selector" data-group="etsy-main">
+        <button class="product-btn active" onclick="switchProduct(this, 'etsy-main', 'glasses-case')">眼镜盒</button>
+        <button class="product-btn" onclick="switchProduct(this, 'etsy-main', 'hair-clip')">发夹</button>
+        <button class="product-btn" onclick="switchProduct(this, 'etsy-main', 'fridge-magnet')">冰箱贴</button>
+      </div>
+
+      <div class="product-prompts" data-group="etsy-main" data-product="glasses-case">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · Etsy 风格</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Style this glasses case as a flatlay on a linen tablecloth. Arrange it with a pair of stylish reading glasses, a small succulent plant, and a leather-bound notebook nearby. Overhead shot, soft natural daylight, warm tone. The mood is cozy, curated, handmade-friendly. Keep all product details unchanged. Output at 4:3 landscape ratio.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">中文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">把这个眼镜盒做成俯拍平铺风格，放在亚麻桌布上。旁边摆一副时尚阅读眼镜、一盆小多肉和一本皮面笔记本。正上方俯拍，柔和自然光，暖色调。整体感觉温馨、有品味、手工风。保持产品细节不变。输出 4:3 横版比例。</div>
+        </div>
+      </div>
+
+      <div class="product-prompts" data-group="etsy-main" data-product="hair-clip" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · Etsy 风格</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Style this hair clip as an aesthetic flatlay on a marble surface. Arrange it with a small dried flower bouquet, a satin ribbon, and gold jewelry nearby. Overhead shot, soft golden-hour light from the left. The mood is romantic, feminine, and gift-worthy. Keep all product details unchanged. Output at 4:3 landscape ratio.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">中文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">把这个发夹做成精美的俯拍平铺风格，放在大理石台面上。旁边摆一小束干花、一条缎带和一些金色首饰。正上方俯拍，左侧金色柔光。整体感觉浪漫、女性化、适合送礼。保持产品细节不变。输出 4:3 横版比例。</div>
+        </div>
+      </div>
+
+      <div class="product-prompts" data-group="etsy-main" data-product="fridge-magnet" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文 · Etsy 风格</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Style this fridge magnet as an overhead flatlay on a wooden table. Arrange several magnets in a casual scattered pattern with postcards, stamps, and a cup of tea nearby. Soft daylight, warm cozy tone. The mood is nostalgic, handcrafted, and collectible. Keep all product details unchanged. Output at 4:3 landscape ratio.</div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">中文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">把这些冰箱贴做成俯拍平铺风格，放在木桌上。几个冰箱贴随意散落排列，旁边放明信片、邮票和一杯茶。柔和日光，温暖色调。整体感觉怀旧、手工质感、值得收藏。保持产品细节不变。输出 4:3 横版比例。</div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>Etsy 封面图推荐 4:3 横版，因为在搜索结果里显示效果最好。</span>
+      </div>
+    </div>
+
+    <!-- Etsy Step 2: Lifestyle/Scene -->
+    <div class="section etsy-section">
+      <div class="section-number">2</div>
+      <h2>生活场景图 — 讲一个故事</h2>
+      <p class="section-desc">Etsy 买家爱看故事感的图。把产品放进一个「生活瞬间」里。</p>
+
+      <div class="product-selector" data-group="etsy-scene">
+        <button class="product-btn active" onclick="switchProduct(this, 'etsy-scene', 'glasses-case')">眼镜盒</button>
+        <button class="product-btn" onclick="switchProduct(this, 'etsy-scene', 'hair-clip')">发夹</button>
+        <button class="product-btn" onclick="switchProduct(this, 'etsy-scene', 'fridge-magnet')">冰箱贴</button>
+      </div>
+
+      <div class="product-prompts" data-group="etsy-scene" data-product="glasses-case">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Show this glasses case peeking out of a canvas tote bag on a cafe table. There's a latte and a newspaper nearby. Morning sunlight, European cafe atmosphere. The scene tells a story: someone stylish carrying this case in their daily life. Keep all product details unchanged.</div>
+        </div>
+      </div>
+
+      <div class="product-prompts" data-group="etsy-scene" data-product="hair-clip" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Show this hair clip placed on a bathroom vanity shelf next to skincare products and a small potted plant. Soft morning light through a frosted window. The scene feels intimate and daily — like a moment in someone's morning routine. Keep all product details unchanged.</div>
+        </div>
+      </div>
+
+      <div class="product-prompts" data-group="etsy-scene" data-product="fridge-magnet" style="display:none">
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <span class="prompt-lang">英文</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              复制
+            </button>
+          </div>
+          <div class="prompt-text">Show this fridge magnet on a retro-style pastel-colored refrigerator in a cozy kitchen. The magnet is holding a child's drawing. There are other colorful magnets nearby. Warm afternoon light, homey atmosphere. The scene tells a story of family life. Keep all product details unchanged.</div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>Etsy 上，带「故事感」的图点击率比纯产品图高很多。想象买家看到图会说「我也想要这样的生活」。</span>
+      </div>
+    </div>
+
+    <!-- Etsy Step 3: Gift/Bundle -->
+    <div class="section etsy-section">
+      <div class="section-number">3</div>
+      <h2>送礼图 — Etsy 买家最爱送礼</h2>
+      <p class="section-desc">Etsy 上很多人买东西是送朋友的。一张好的送礼图能直接打动他们。</p>
+
+      <div class="prompt-card">
+        <div class="prompt-card-header">
+          <span class="prompt-lang">送礼氛围 · 通用</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            复制
+          </button>
+        </div>
+        <div class="prompt-text">Show this product beautifully gift-wrapped. Place it in an open kraft paper gift box with tissue paper, a handwritten tag saying "For You", and a sprig of dried eucalyptus. Soft, warm lighting. The mood is thoughtful and personal — perfect for someone choosing a gift for a friend. Keep all product details unchanged.</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-card-header">
+          <span class="prompt-lang">节日送礼 · 圣诞</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            复制
+          </button>
+        </div>
+        <div class="prompt-text">Show this product as a Christmas gift. Place it next to a small Christmas tree, pine cones, and red ribbon. Warm candlelight glow. Cozy holiday atmosphere. A gift tag reads "Merry Christmas". Keep all product details unchanged.</div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>圣诞节、情人节、母亲节之前提前做好送礼图，节日搜索量会暴涨。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Common Tips ═══ -->
+  <div class="section">
+    <h2>🔧 修图口令速查</h2>
+    <p class="section-desc">生成后不满意？直接在对话里说这些话，不需要重新上传：</p>
+
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-lang">颜色不对</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-text">The color is wrong. Match the exact color of the original product photo, especially the [说出具体颜色，比如 dark brown leather].</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-lang">背景不干净</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-text">Make the background pure white with no shadows, no gradients, no artifacts.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-lang">产品太小</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-text">Make the product larger, it should fill at least 80% of the frame.</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span class="prompt-lang">光线太暗</span>
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          复制
+        </button>
+      </div>
+      <div class="prompt-text">The lighting is too dark. Use bright, even studio lighting so every detail is clearly visible.</div>
+    </div>
+  </div>
+
+  <!-- ═══ FAQ ═══ -->
+  <div class="troubleshoot">
+    <h2>常见问题</h2>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">ChatGPT 说「我无法生成图片」怎么办？</div>
+      <div class="faq-a"><div class="faq-a-inner">确认左下角显示 Plus 标识。如果不是 Plus，联系我升级账号。如果是 Plus 但还是不行，刷新页面重试。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">生成的图太模糊怎么办？</div>
+      <div class="faq-a"><div class="faq-a-inner">在提示词后面加一句「output in the highest resolution possible」。如果原始照片就很模糊，建议重新拍一张更清晰的。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">产品颜色跟实物差很多怎么办？</div>
+      <div class="faq-a"><div class="faq-a-inner">告诉它具体的颜色名称，比如「颜色应该是深棕色皮革，不是浅棕色」。越具体越准。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">一次对话能生几张图？</div>
+      <div class="faq-a"><div class="faq-a-inner">没有固定限制，但一天大约能生 50-80 张。如果提示「已达到限额」，等几个小时再继续。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">可以用中文跟 ChatGPT 说话吗？</div>
+      <div class="faq-a"><div class="faq-a-inner">可以，但英文提示词的效果通常更好。我已经给你准备了英文和中文两个版本，建议优先用英文版。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">怎么下载生成的图？</div>
+      <div class="faq-a"><div class="faq-a-inner">生成的图片右下角有一个下载按钮，点击就能保存。也可以右键点击图片选「另存为」。</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    专为你定制 · 有问题随时问我
+  </div>
+</div>
+
+<script>
+function switchPlatform(platform) {
+  document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.platform-tab[data-platform="${platform}"]`).classList.add('active');
+  document.querySelectorAll('.platform-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(`${platform}-content`).classList.add('active');
+}
+
+function switchProduct(btn, group, product) {
+  const selector = btn.closest('.product-selector');
+  selector.querySelectorAll('.product-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const parent = btn.closest('.section') || btn.closest('.platform-content');
+  parent.querySelectorAll(`.product-prompts[data-group="${group}"]`).forEach(p => {
+    p.style.display = p.dataset.product === product ? 'block' : 'none';
+  });
+}
+
+function copyPrompt(btn) {
+  const text = btn.closest('.prompt-card').querySelector('.prompt-text').textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 已复制`;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> 复制`;
+    }, 2000);
+  });
+}
+
+function toggleFaq(q) {
+  const item = q.closest('.faq-item');
+  const answer = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight = '0';
+  });
+
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+</script>
+
+</body>
+</html>
